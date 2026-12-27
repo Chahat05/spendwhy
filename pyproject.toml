@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "spendwhy"
-version = "0.1.0"
+version = "0.1.1"
 description = "Why did cloud spend jump last week? FOCUS billing data in, ranked drivers out, with the exact SQL behind every number. Changes need a human approval, leave a receipt and can be undone."
 readme = "README.md"
 license = "MIT"
