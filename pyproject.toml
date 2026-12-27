@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "spendwhy"
+version = "0.1.0"
+description = "Why did cloud spend jump last week? FOCUS billing data in, ranked drivers out, with the exact SQL behind every number. Changes need a human approval, leave a receipt and can be undone."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Chahat Ajmera", email = "chahatajmera05@gmail.com" }]
+keywords = ["finops", "focus", "cloud-cost", "duckdb", "mcp", "model-context-protocol", "cost-allocation", "agents"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Office/Business :: Financial",
+]
+dependencies = ["duckdb>=1.1"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2.0,<3", "sqlglot>=26", "pydantic>=2.7"]
+dev = ["pytest>=8", "anyio>=4", "mcp>=2.0,<3", "sqlglot>=26", "pydantic>=2.7"]
+
+[project.scripts]
+spendwhy = "spendwhy.cli:main"
+spendwhy-mcp = "spendwhy.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/Chahat05/spendwhy"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/spendwhy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
